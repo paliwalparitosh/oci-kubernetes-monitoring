@@ -35,7 +35,7 @@ jobs:
           path: pages
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Check the chart version and release status
         id: chart
@@ -181,7 +181,7 @@ jobs:
           cmp pages/index.yaml _site/index.yaml
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
 
   deploy:
     needs: release
@@ -195,4 +195,4 @@ jobs:
     steps:
       - name: Deploy GitHub Pages
         id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
