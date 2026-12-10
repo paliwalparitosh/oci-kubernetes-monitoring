@@ -3,6 +3,30 @@ entries:
   oci-onm:
   - apiVersion: v2
     appVersion: 3.0.0
+    created: "2026-12-10T08:01:30.539629463Z"
+    dependencies:
+    - condition: oci-onm-common.enabled
+      name: oci-onm-common
+      repository: file://../common
+      version: 3.1.0
+    - condition: oci-onm-logan.enabled
+      name: oci-onm-logan
+      repository: file://../logan
+      version: 4.5.1
+    - condition: oci-onm-mgmt-agent.enabled
+      name: oci-onm-mgmt-agent
+      repository: file://../mgmt-agent
+      version: 3.0.6
+    description: Helm chart for collecting Kubernetes logs & objects and metrics using
+      Fluentd and ManagementAgent into OCI Log Analytics and OCI Monitoring respectively.
+    digest: 0c959b16ad26be213ac2a6bc5ce9add953fad59e62067b7e58d7c848d093e990
+    name: oci-onm
+    type: application
+    urls:
+    - https://github.com/paliwalparitosh/oci-kubernetes-monitoring/releases/download/oci-onm-4.5.3/oci-onm-4.5.3.tgz
+    version: 4.5.3
+  - apiVersion: v2
+    appVersion: 3.0.0
     created: "2026-12-10T07:52:12.420681084Z"
     dependencies:
     - condition: oci-onm-common.enabled
@@ -49,4 +73,4 @@ entries:
     urls:
     - https://github.com/paliwalparitosh/oci-kubernetes-monitoring/releases/download/oci-onm-4.5.1/oci-onm-4.5.1.tgz
     version: 4.5.1
-generated: "2026-12-10T07:52:12.416288937Z"
+generated: "2026-12-10T08:01:30.533451184Z"
