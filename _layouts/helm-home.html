@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }} · OCI Kubernetes Monitoring</title>
+  <link rel="stylesheet" href="./assets/oci-onm/home.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="./">OCI Kubernetes Monitoring</a>
+      <nav aria-label="Project links">
+        <a href="{{ site.github.repository_url }}/releases">Releases</a>
+        <a href="{{ site.github.repository_url }}">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="title">{{ page.title | escape }}</h1>
+          <p>{{ page.description | escape }}</p>
+          <a class="primary-link" href="#get-started-with-helm">Get the Helm chart</a>
+        </div>
+        <figure class="overview">
+          <a href="./assets/oci-onm/{{ page.overview.image }}">
+            <img src="./assets/oci-onm/{{ page.overview.image }}" alt="{{ page.overview.alt | escape }}" width="1854" height="1009" fetchpriority="high">
+          </a>
+          <figcaption>{{ page.overview.caption | escape }}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container dashboards" aria-labelledby="dashboards">
+      <h2 id="dashboards">Explore the dashboards</h2>
+      <div class="dashboard-grid">
+        {% for dashboard in page.dashboards %}
+        <article class="dashboard">
+          <a class="dashboard-image" href="./assets/oci-onm/{{ dashboard.image }}">
+            <img src="./assets/oci-onm/{{ dashboard.image }}" alt="{{ dashboard.alt | escape }}" loading="lazy" decoding="async">
+          </a>
+          <div class="dashboard-copy">
+            <h3>{{ dashboard.title | escape }}</h3>
+            <p>{{ dashboard.description | escape }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="container install" aria-labelledby="get-started-with-helm">
+      {{ content }}
+    </section>
+  </main>
+</body>
+</html>
