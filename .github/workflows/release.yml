@@ -175,28 +175,10 @@ jobs:
           source: ./pages
           destination: ./_site
 
-      - name: Prepare the Pages homepage and verify the chart index
+      - name: Verify the Pages homepage and chart index
         run: |
+          test -s _site/index.html
           cmp pages/index.yaml _site/index.yaml
-          if [[ ! -s _site/index.html ]]; then
-            cat > _site/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>OCI Kubernetes Monitoring Helm Repository</title>
-          </head>
-          <body>
-            <main>
-              <h1>OCI Kubernetes Monitoring Helm Repository</h1>
-              <p>Use this page’s URL as the Helm repository URL.</p>
-              <p><a href="index.yaml">Helm chart index</a></p>
-            </main>
-          </body>
-          </html>
-          HTML
-          fi
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4
