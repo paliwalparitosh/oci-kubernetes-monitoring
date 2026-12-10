@@ -3,9 +3,9 @@
 
 apiVersion: v2
 name: oci-onm-logan
-description: Charts for sending Kubernetes platform logs, compute logs, and Kubernetes Objects information to OCI Log Analytics.
+description: Helm chart for collecting Kubernetes platform logs, compute logs, and Kubernetes object metadata in OCI Log Analytics.
 type: application
-version: 4.5.0
+version: 4.5.1
 appVersion: "3.0.0"
 
 dependencies:
