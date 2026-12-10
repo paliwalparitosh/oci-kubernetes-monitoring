@@ -124,6 +124,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.chart.outputs.tag }}
           RELEASE_STATUS: ${{ steps.chart.outputs.status }}
+          RELEASE_NOTES: >-
+            Helm chart for collecting Kubernetes logs & objects and metrics using
+            Fluentd and ManagementAgent into OCI Log Analytics and OCI Monitoring respectively.
         run: |
           # Prefer the peeled commit when an annotated tag already exists.
           tag_commit=$(git -C pages ls-remote --sort=refname origin "refs/tags/$TAG" "refs/tags/$TAG^{}" \
@@ -134,13 +137,13 @@ jobs:
           fi
 
           if [[ "$RELEASE_STATUS" == missing ]]; then
-            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$TAG" --notes "$RELEASE_NOTES"
           fi
           gh release upload "$TAG" --clobber \
             "releases/$TAG.tgz" \
             releases/helm-chart.tgz \
             releases/oci-kubernetes-monitoring-stack.zip
-          gh release edit "$TAG" --draft=false
+          gh release edit "$TAG" --draft=false --notes "$RELEASE_NOTES"
 
       - name: Update the chart index from the published package
         env:
@@ -172,8 +175,28 @@ jobs:
           source: ./pages
           destination: ./_site
 
-      - name: Verify the deployed site will include the chart index
-        run: cmp pages/index.yaml _site/index.yaml
+      - name: Prepare the Pages homepage and verify the chart index
+        run: |
+          cmp pages/index.yaml _site/index.yaml
+          if [[ ! -s _site/index.html ]]; then
+            cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>OCI Kubernetes Monitoring Helm Repository</title>
+          </head>
+          <body>
+            <main>
+              <h1>OCI Kubernetes Monitoring Helm Repository</h1>
+              <p>Use this page’s URL as the Helm repository URL.</p>
+              <p><a href="index.yaml">Helm chart index</a></p>
+            </main>
+          </body>
+          </html>
+          HTML
+          fi
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4
