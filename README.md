@@ -120,10 +120,16 @@ Create OCI Log Analytics LogGroup. Refer [Create Log Group](https://docs.oracle.
 
 Create Management agent installation key. Refer [Create Install Key](https://docs.oracle.com/en-us/iaas/management-agents/doc/management-agents-administration-tasks.html#GUID-C841426A-2C32-4630-97B6-DF11F05D5712) for details.
 
-##### 4 Download helm chart
+##### 4 Add the Helm repository
 
-* [latest](https://github.com/oracle-quickstart/oci-kubernetes-monitoring/releases/latest/download/helm-chart.tgz)
-* Go to [releases](https://github.com/oracle-quickstart/oci-kubernetes-monitoring/releases) for a specific version.
+```bash
+helm repo add oci-onm https://oracle-quickstart.github.io/oci-kubernetes-monitoring
+helm repo update oci-onm
+```
+
+> For a local installation, download and extract [helm-chart.tgz](https://github.com/oracle-quickstart/oci-kubernetes-monitoring/releases/latest/download/helm-chart.tgz)
+> or select an archive from [GitHub Releases](https://github.com/oracle-quickstart/oci-kubernetes-monitoring/releases).
+> From the extracted directory, use `./charts/oci-onm` as the chart argument in the install or upgrade command below.
 
 ##### 5 Update values.yaml
 
@@ -158,19 +164,23 @@ Create Management agent installation key. Refer [Create Install Key](https://doc
   
 ##### 5.a Install helm release
 
-Use the following `helm install` command to the install the chart. Provide a desired release name, path to override_values.yaml and path to helm chart (oci-onm chart).
+```bash
+helm install oci-kubernetes-monitoring oci-onm/oci-onm --values override_values.yaml
 ```
-helm install <release-name> --values <path-to-override-values.yaml> <path-to-helm-chart>
-```
-Refer [this](https://helm.sh/docs/helm/helm_install/) for further details on `helm install`.
+
+`oci-kubernetes-monitoring` is the release name. `--values` loads your cluster
+configuration from `override_values.yaml`. Add `--version <chart-version>` to
+select a specific hosted chart version. [Helm install reference](https://helm.sh/docs/helm/helm_install/)
 
 ##### 5.b Upgrade helm release
 
-Use the following `helm upgrade` command if any further changes to override_values.yaml needs to be applied or a new chart version needs to be deployed. 
+Refresh the repository before applying an updated values file or chart version.
+Use your existing release name in the upgrade command. [Helm upgrade reference](https://helm.sh/docs/helm/helm_upgrade/)
+
+```bash
+helm repo update oci-onm
+helm upgrade oci-kubernetes-monitoring oci-onm/oci-onm --values override_values.yaml
 ```
-helm upgrade <release-name> --values <path-to-override-values.yaml> <path-to-helm-chart>
-```
-Refer [this](https://helm.sh/docs/helm/helm_upgrade/) for further details on `helm upgrade`.
 
 **Note** : If you have lost the override_values.yaml that was used while installing the helm (OR) you need to get the default one that was used while installing using other approaches like `OCI Log Analytics Connect Cluster`, `OCI Resource Manager` etc., then run the following command to generate the same. 
 
@@ -259,7 +269,7 @@ Refer [here](2-create-log-analytics-loggroup)
 
 ##### 3 Download helm chart
 
-Refer [here](#3-download-helm-chart).
+Follow the [local chart archive instructions](#4-add-the-helm-repository) to download and extract the chart.
 
 ##### 4 Update values.yaml
 
